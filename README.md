@@ -250,9 +250,9 @@ client.defineTool('chart.select', (args, { callId, signal }) => ({ ok: true }))
 
 ### Theming
 
-`host/theme` notifications update `client.theme`, the `<html data-theme>` attributes and
-every `onTheme` handler, without a reload. Payloads without a non-empty `theme` string
-are ignored.
+`host/theme` notifications update `client.theme`, the
+`<html data-theme="…" data-agent-studio-theme="…">` attributes and every `onTheme`
+handler, without a reload. Payloads without a non-empty `theme` string are ignored.
 
 The optional `tokens` map carries host theme tokens (CSS custom properties). The SDK
 filters entries to `--*` names with non-empty string values and writes them to
@@ -267,6 +267,43 @@ body {
 
 Always keep a fallback in the `var()` call: tokens are additive and older hosts do not
 send them.
+
+#### Available tokens
+
+The host sends the complete map on every theme change. The token names and their
+semantics are part of the host contract (`protocol/as-ext-v1.md` §2.1); the values
+below are the current host defaults and may change between host releases, so use them
+as `var()` fallbacks rather than as a stable palette.
+
+| Token | Purpose | Dark | Light |
+| --- | --- | --- | --- |
+| `--color-background-primary` | canvas / page background | `#121314` | `#ffffff` |
+| `--color-background-secondary` | panel / card background | `#202122` | `#fafafd` |
+| `--color-background-elevated` | popover, overlay background | `#202122` | `#fafafd` |
+| `--color-background-hover` | hover wash for interactive rows | `#ffffff14` | `#00000014` |
+| `--color-text-primary` | primary text | `#bfbfbf` | `#202020` |
+| `--color-text-secondary` | muted text | `#8c8c8c` | `#606060` |
+| `--color-text-subtle` | weakest text (hints, metadata) | `#858889` | `#606060` |
+| `--color-border-primary` | default border | `#2a2b2c` | `#f0f1f2` |
+| `--color-border-strong` | hover / focus border | `#333536` | `#d8d8d8` |
+| `--color-accent-primary` | accent and primary action | `#297aa0` | `#0069cc` |
+| `--color-accent-contrast` | text on the accent color | `#ffffff` | `#ffffff` |
+| `--color-status-success` | success state | `#3fb950` | `#1a7f37` |
+| `--color-status-warning` | warning state | `#d29922` | `#9a6700` |
+| `--color-status-danger` | error state | `#f85149` | `#cf222e` |
+
+Typography and shape tokens are theme-independent:
+
+| Token | Purpose | Value |
+| --- | --- | --- |
+| `--font-sans` | UI font stack | `system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif` |
+| `--font-mono` | monospace font stack | `"Cascadia Code", Consolas, "Courier New", monospace` |
+| `--border-radius-md` | control radius | `8px` |
+| `--border-radius-lg` | panel radius | `12px` |
+
+CSS can also branch on `<html data-theme="dark|light">` (for example to swap images or
+shadows that have no token). Token values persist until a `host/theme` payload carries
+a new `tokens` map, which replaces the previous map as a whole.
 
 ## Errors
 
