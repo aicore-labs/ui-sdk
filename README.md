@@ -61,7 +61,7 @@ agentstudio-ext types . --lang ts --out src/extension-types.ts
 ```
 
 The generated file narrows `ExtensionSchema` per method/event/tool/setting and exports the
-`MethodName` / `EventName` / `ToolName` / `SettingsOf` unions plus `SCHEMA_VERSION`. Pass it
+`MethodName` / `EventName` / `ToolName` / `SettingName` unions plus `SCHEMA_VERSION`. Pass it
 to `createExtensionClient`:
 
 ```ts
@@ -316,6 +316,7 @@ codes: `HANDSHAKE_TIMEOUT`, `PROTOCOL_MISMATCH`, `INVALID_NONCE`, `NONCE_UNAVAIL
 ## Protocol references
 
 - `protocol/as-ext-v1.md` — handshake, context, `host/*`, `ui/tool.call`
+- `protocol/typed-sdk.md` — code generation and typed facades
 - `protocol/methods.json` — method names, error codes, limits
 - `protocol/host-api.md` — `host/*` payloads
 - `protocol/conformance/README.md` — shared vectors

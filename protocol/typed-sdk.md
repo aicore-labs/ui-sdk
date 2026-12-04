@@ -1,7 +1,7 @@
 # Typed SDK 契约（代码生成 + 泛型薄壳）
 
 > 状态：v1 冻结 · 2026-12-02
-> 适用：`agentstudio-ext types`、`go-sdk` / `node-sdk` / `py-sdk` / `ui-sdk` 仓库
+> 适用：`aicore-labs/cli` 的 `agentstudio-ext types`、`aicore-labs/go-sdk` / `node-sdk` / `py-sdk` / `ui-sdk` 仓库
 > 原则：wire protocol 不变；泛型只在编译期；运行时仍是 `unknown` / `any` / `json.RawMessage`
 
 ---
@@ -123,7 +123,9 @@ export interface ExtensionSchema {
 }
 ```
 
-同时导出 `export type MethodName = keyof ExtensionMethods` 等四个联合类型，以及 `export const SCHEMA_VERSION = 1`。
+同时导出 `MethodName` / `EventName` / `ToolName` / `SettingName` 四个联合类型，以及 `export const SCHEMA_VERSION = 1`。
+
+生成的 `ExtensionMethods` 等四个容器是 `interface`（无索引签名），因此生成的 `ExtensionSchema` 不能赋给上方的开放 `ExtensionSchema`；SDK 以导出的 `SchemaShape`（四个字段均为对象）作为泛型约束。
 
 ## 6. Go 形状
 
@@ -182,7 +184,7 @@ agentstudio-ext types <dir|zip> --lang ts|go|python [--out <path>] [--package <n
 
 ### 9.1 TS UI
 
-- `createExtensionClient<S extends ExtensionSchema>(options?)` 返回带类型的客户端。
+- `createExtensionClient<S extends SchemaShape>(options?)` 返回带类型的客户端。
 - `call`：`method` 收窄为 `keyof S['methods']`，`params` 与返回值由对应条目推导。
 - `on`：`method` 收窄为 `keyof S['events']`，handler 参数为该事件类型。
 - `defineTool`：`name` 收窄为 `keyof S['tools']`，args/返回值按条目推导。
