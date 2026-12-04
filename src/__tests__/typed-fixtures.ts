@@ -1,5 +1,5 @@
 /**
- * Shapes mirroring `agentstudio-ext types . --lang ts` output (typed-sdk.md §5):
+ * Shapes mirroring `aiext types . --lang ts` output (typed-sdk.md §5):
  * interfaces (no index signature) narrowed per manifest entry.
  */
 export interface EchoParams {

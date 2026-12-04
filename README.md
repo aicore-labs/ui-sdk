@@ -54,10 +54,10 @@ window.addEventListener('pagehide', () => client.dispose())
 is validated at runtime (`protocol/typed-sdk.md` §10), so the wire protocol and
 handshake are unchanged.
 
-Generate the types from your `manifest.json` (requires the `agentstudio-ext` CLI):
+Generate the types from your `manifest.json` (requires the `aiext` CLI):
 
 ```bash
-agentstudio-ext types . --lang ts --out src/extension-types.ts
+aiext types . --lang ts --out src/extension-types.ts
 ```
 
 The generated file narrows `ExtensionSchema` per method/event/tool/setting and exports the

@@ -38,7 +38,7 @@ type TypedSchemaClient<N extends ExtensionSchema> = Omit<
 
 /**
  * `ExtensionClient` with `call`/`on`/`defineTool`/`settings.get` narrowed by a schema from
- * `agentstudio-ext types --lang ts` (typed-sdk.md §9.1). Everything else is unchanged.
+ * `aiext types --lang ts` (typed-sdk.md §9.1). Everything else is unchanged.
  */
 export type TypedExtensionClient<S extends SchemaShape = ExtensionSchema> = TypedSchemaClient<SchemaOf<S>>
 
