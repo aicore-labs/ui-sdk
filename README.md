@@ -128,6 +128,8 @@ const client = await createExtensionClient() // same members as connect(), fully
   host's own policy;
 - `remote` and `served` UIs that talk to `context.service` need `connect-src`
   entries for that loopback origin (`http://127.0.0.1:<port>` / `ws://127.0.0.1:<port>`);
+  bundled UIs can declare the origin in `permissions.network`, which accepts
+  `http(s)://` and `ws(s)://` sources;
 - the SDK writes the current theme to `<html data-theme="…" data-agent-studio-theme="…">`,
   so styling can be pure CSS without extra CSP allowances.
 
